@@ -1,5 +1,5 @@
 "use client";
-import { ChevronRight, Loader2 } from "lucide-react";
+import { ChevronRight, Loader2, Mail, Send, User } from "lucide-react";
 import React from "react";
 import { Label } from "./ui/label";
 import { Input } from "./ui/ace-input";
@@ -80,63 +80,105 @@ const ContactForm = () => {
     }
     setLoading(false);
   };
+
   return (
-    <form className="min-w-7xl mx-auto sm:mt-4" onSubmit={handleSubmit} aria-busy={loading}>
-      <div className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mb-4">
+    <div className="w-full max-w-2xl mx-auto rounded-3xl p-8 border border-border/80 bg-background/50 backdrop-blur-xl shadow-2xl relative overflow-hidden group">
+      {/* Background glow effects */}
+      <div className="absolute -top-32 -left-32 w-64 h-64 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors duration-500 pointer-events-none" />
+      <div className="absolute -bottom-32 -right-32 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition-colors duration-500 pointer-events-none" />
+
+      <form className="relative z-10 space-y-6" onSubmit={handleSubmit} aria-busy={loading}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <LabelInputContainer>
+            <Label htmlFor="fullname" className="text-foreground/80 font-medium flex items-center gap-1.5 text-xs uppercase tracking-wider">
+              <User className="w-3.5 h-3.5 text-muted-foreground" /> Full Name
+            </Label>
+            <div className="relative">
+              <Input
+                id="fullname"
+                placeholder="ADIL HUSSAIN"
+                type="text"
+                value={fullName}
+                onChange={(e) => {
+                  setFullName(e.target.value);
+                  setErrors((p) => ({ ...p, fullName: undefined }));
+                }}
+                className={cn(
+                  "h-11 px-4 bg-background/30 border border-border/60 hover:border-border/100 focus:border-primary focus:ring-4 focus:ring-primary/15 transition-all duration-300 rounded-xl",
+                  errors.fullName && "border-red-500/80 focus:ring-red-500/10 focus:border-red-500"
+                )}
+              />
+            </div>
+            {errors.fullName && <p className="text-xs text-red-500 font-mono mt-1">{errors.fullName}</p>}
+          </LabelInputContainer>
+
+          <LabelInputContainer>
+            <Label htmlFor="email" className="text-foreground/80 font-medium flex items-center gap-1.5 text-xs uppercase tracking-wider">
+              <Mail className="w-3.5 h-3.5 text-muted-foreground" /> Email Address
+            </Label>
+            <div className="relative">
+              <Input
+                id="email"
+                placeholder="hussainadil981@gmail.com"
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setErrors((p) => ({ ...p, email: undefined }));
+                }}
+                className={cn(
+                  "h-11 px-4 bg-background/30 border border-border/60 hover:border-border/100 focus:border-primary focus:ring-4 focus:ring-primary/15 transition-all duration-300 rounded-xl",
+                  errors.email && "border-red-500/80 focus:ring-red-500/10 focus:border-red-500"
+                )}
+              />
+            </div>
+            {errors.email && <p className="text-xs text-red-500 font-mono mt-1">{errors.email}</p>}
+          </LabelInputContainer>
+        </div>
+
         <LabelInputContainer>
-          <Label htmlFor="fullname">Full name</Label>
-          <Input
-            id="fullname"
-            placeholder="Your Name"
-            type="text"
-            value={fullName}
-            onChange={(e) => { setFullName(e.target.value); setErrors((p) => ({ ...p, fullName: undefined })); }}
+          <Label htmlFor="content" className="text-foreground/80 font-medium flex items-center gap-1.5 text-xs uppercase tracking-wider">
+            <Send className="w-3.5 h-3.5 text-muted-foreground" /> Your Message
+          </Label>
+          <Textarea
+            placeholder="Hi Adil, let's collaborate on a full-stack project..."
+            id="content"
+            rows={5}
+            value={message}
+            onChange={(e) => {
+              setMessage(e.target.value);
+              setErrors((p) => ({ ...p, message: undefined }));
+            }}
+            className={cn(
+              "p-4 bg-background/30 border border-border/60 hover:border-border/100 focus:border-primary focus:ring-4 focus:ring-primary/15 transition-all duration-300 rounded-xl min-h-[120px] resize-none",
+              errors.message && "border-red-500/80 focus:ring-red-500/10 focus:border-red-500"
+            )}
           />
-          {errors.fullName && <p className="text-sm text-red-500">{errors.fullName}</p>}
+          {errors.message && <p className="text-xs text-red-500 font-mono mt-1">{errors.message}</p>}
+          <p className="text-xs text-muted-foreground mt-1">
+            Your message will be sent securely to my inbox. I usually reply within 24 hours.
+          </p>
         </LabelInputContainer>
-        <LabelInputContainer className="mb-4">
-          <Label htmlFor="email">Email Address</Label>
-          <Input
-            id="email"
-            placeholder="you@example.com"
-            type="email"
-            value={email}
-            onChange={(e) => { setEmail(e.target.value); setErrors((p) => ({ ...p, email: undefined })); }}
-          />
-          {errors.email && <p className="text-sm text-red-500">{errors.email}</p>}
-        </LabelInputContainer>
-      </div>
-      <div className="grid w-full gap-1.5 mb-4">
-        <Label htmlFor="content">Your Message</Label>
-        <Textarea
-          placeholder="Tell me about about your project,"
-          id="content"
-          value={message}
-          onChange={(e) => { setMessage(e.target.value); setErrors((p) => ({ ...p, message: undefined })); }}
-        />
-        {errors.message && <p className="text-sm text-red-500">{errors.message}</p>}
-        <p className="text-sm text-muted-foreground">
-          I&apos;ll never share your data with anyone else. Pinky promise!
-        </p>
-      </div>
-      <Button
-        disabled={loading}
-        className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
-        type="submit"
-      >
-        {loading ? (
-          <div className="flex items-center justify-center">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            <p>Please wait</p>
-          </div>
-        ) : (
-          <div className="flex items-center justify-center">
-            Send Message <ChevronRight className="w-4 h-4 ml-4" />
-          </div>
-        )}
-        <BottomGradient />
-      </Button>
-    </form>
+
+        <Button
+          disabled={loading}
+          className="w-full h-11 bg-primary text-primary-foreground hover:bg-primary/95 transition-all duration-300 rounded-xl font-semibold shadow-lg hover:shadow-primary/20 flex items-center justify-center gap-2 group/btn cursor-pointer"
+          type="submit"
+        >
+          {loading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Sending Message...</span>
+            </>
+          ) : (
+            <>
+              <span>Send Message</span>
+              <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5" />
+            </>
+          )}
+        </Button>
+      </form>
+    </div>
   );
 };
 
@@ -153,14 +195,5 @@ const LabelInputContainer = ({
     <div className={cn("flex flex-col space-y-2 w-full", className)}>
       {children}
     </div>
-  );
-};
-
-const BottomGradient = () => {
-  return (
-    <>
-      <span className="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-gradient-to-r from-transparent via-brand to-transparent" />
-      <span className="group-hover/btn:opacity-100 blur-sm block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-gradient-to-r from-transparent orange-400 to-transparent" />
-    </>
   );
 };

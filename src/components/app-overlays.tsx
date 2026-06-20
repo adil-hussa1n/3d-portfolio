@@ -26,11 +26,7 @@ export default function AppOverlays() {
           maxDpr={maxDpr}
         />
       )}
-      {isHome && <RemoteCursors />}
       <EasterEggs />
-      {!isResume && !disableDecorative && <ElasticCursor />}
-      {isHome && <RadialMenu />}
-      {isHome && <MotionNudge />}
     </>
   );
 }
