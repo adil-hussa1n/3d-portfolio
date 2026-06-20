@@ -4,7 +4,7 @@ An interactive developer portfolio packed with 3D animations, smooth transitions
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/adil-hussa1n/3d-portfolio)
 
-![Portfolio Preview](https://github.com/adil-hussa1n/3d-portfolio/blob/main/public/assets/projects-screenshots/exploreconnect.jpg?raw=true)
+
 
 ## ✨ Features
 
@@ -125,8 +125,3 @@ To deploy your own:
 
 ---
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-Based on the open-source 3D portfolio template by [Naresh Khatri](https://github.com/Naresh-Khatri/3d-portfolio).
